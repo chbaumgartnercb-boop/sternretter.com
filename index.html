@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sternretter | Professionelle Hilfe bei unfairen Google-Bewertungen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #64748b;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --success: #059669;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .cta-button {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #1e40af;
+        }
+
+        .cta-button.outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .cta-button.outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+            padding: 5rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-badges {
+            margin-top: 3rem;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-visual {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .review-card {
+            background: #fef3c7;
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+            position: relative;
+        }
+
+        .review-card.negative {
+            background: #fee2e2;
+            border-left-color: #dc2626;
+            opacity: 0.7;
+        }
+
+        .review-card.solved {
+            background: #d1fae5;
+            border-left-color: var(--success);
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .section-header p {
+            color: var(--secondary);
+            font-size: 1.125rem;
+        }
+
+        /* Problem Section */
+        .problems {
+            background: var(--light);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 3px solid var(--primary);
+        }
+
+        .problem-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .icon {
+            font-size: 1.5rem;
+        }
+
+        /* Process Section */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            counter-reset: step;
+        }
+
+        .step {
+            position: relative;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .step h3 {
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .step p {
+            color: var(--secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Legal Notice Box */
+        .legal-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+
+        .legal-box h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legal-box ul {
+            margin-left: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .legal-box li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            position: relative;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: "Beliebt";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--secondary);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1.5rem 0;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            color: var(--secondary);
+            margin-top: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Contact */
+        .contact-section {
+            background: var(--dark);
+            color: white;
+            border-radius: 12px;
+            padding: 4rem;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+
+        .contact-section p {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: #020617;
+            color: #64748b;
+            padding: 3rem 2rem 1rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .contact-section {
+                padding: 2rem;
+            }
+        }
+
+        /* Form Styles */
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: white;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                ⭐ Stern<span>retter</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#problem">Das Problem</a></li>
+                <li><a href="#loesung">So helfen wir</a></li>
+                <li><a href="#preise">Preise</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <a href="#kontakt" class="cta-button">Kostenloses Erstgespräch</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div>
+                <h1>Schützen Sie Ihren guten Ruf vor <span>unfairen Bewertungen</span></h1>
+                <p>Eine einzelne ungerechtfertigte 1-Stern-Bewertung kann Umsatz kosten. Wir helfen Ihnen rechtssicher und diskret bei der Entfernung rechtswidriger Google-Rezensionen – ohne dubiose Methoden.</p>
+                <div class="hero-buttons">
+                    <a href="#kontakt" class="cta-button">Jetzt Fall prüfen lassen</a>
+                    <a href="#loesung" class="cta-button outline">Wie es funktioniert</a>
+                </div>
+                <div class="trust-badges">
+                    <div class="badge">✓ 100% rechtlich korrekt</div>
+                    <div class="badge">✓ 87% Erfolgsquote</div>
+                    <div class="badge">✓ Diskret & vertraulich</div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="review-card negative">
+                    <div class="stars">★☆☆☆☆</div>
+                    <strong>Schlechter Service!</strong>
+                    <p style="margin-top: 0.5rem; color: #666;">"War nie dort, aber sicher schlecht..."</p>
+                    <small style="color: #999;">Vor 2 Tagen</small>
+                </div>
+                <div style="text-align: center; font-size: 2rem; margin: 1rem 0;">⬇</div>
+                <div class="review-card solved">
+                    <div class="stars" style="color: var(--success);">✓ Entfernt</div>
+                    <strong>Rechtswidrige Bewertung gelöscht</strong>
+                    <p style="margin-top: 0.5rem; color: #666;">Nach Prüfung durch Google entfernt</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="problems">
+        <div class="section-header">
+            <h2>Wenn Unfairness Ihr Business schadet</h2>
+            <p>Nicht jede schlechte Bewertung ist fair. Konkurrenten, Trolle oder missverstandene Situationen können Ihre hart erarbeitete Reputation zerstören.</p>
+        </div>
+        <div class="problem-grid">
+            <div class="problem-card">
+                <h3><span class="icon">🎭</span> Fake-Bewertungen</h3>
+                <p>Bewertungen von Personen, die nie Kunde waren – oft von Konkurrenten oder Trollen verfasst, um Ihren Ruf zu schädigen.</p>
+            </div>
+            <div class="problem-card">
+                <h3><span class="icon">😤</span> Beleidigungen</h3>
+                <p>Persönlichkeitsverletzende Inhalte, üble Nachrede oder diffamierende Aussagen, die über normale Kritik hinausgehen.</p>
+            </div>
+            <div class="problem-card">
+                <h3><span class="icon">📍</span> Falscher Betrieb</h3>
+                <p>Bewertungen, die eigentlich einem anderen Unternehmen gelten, aber fälschlicherweise Ihrem Profil zugeordnet wurden.</p>
+            </div>
+            <div class="problem-card">
+                <h3><span class="icon">⏰</span> Jahre alte Vorwürfe</h3>
+                <p>Veraltete negative Bewertungen zu längst behobenen Problemen, die weiterhin Ihre aktuelle Bewertung trüben.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="loesung">
+        <div class="section-header">
+            <h2>Unser 3-Stufen-Prozess</h2>
+            <p>Wir arbeiten juristisch sauber, transparent und zielorientiert. Keine Schwarzmagie, sondern solides Recht.</p>
+        </div>
+        
+        <div class="process-steps">
+            <div class="step">
+                <h3>Analyse & Prüfung</h3>
+                <p>Sie senden uns die problematischen Bewertungen. Wir prüfen kostenlos, ob eine rechtliche Löschung möglich ist.</p>
+            </div>
+            <div class="step">
+                <h3>Professionelle Meldung</h3>
+                <p>Wir erstellen ein rechtskonformes Löschgesuch an Google oder kontaktieren den Bewerter direkt – immer datenschutzkonform.</p>
+            </div>
+            <div class="step">
+                <h3>Eskalation falls nötig</h3>
+                <p>Bei Ablehnung durch Google prüfen wir Unterlassungsansprüche und setzen diese gerichtlich oder außergerichtlich durch.</p>
+            </div>
+        </div>
+
+        <div class="legal-box">
+            <h3>⚖️ Was ist rechtlich möglich?</h3>
+            <p>Wir löschen keine ehrlichen Meinungen – das wäre unmoralisch und oft unmöglich. Wir kümmern uns um:</p>
+            <ul>
+                <li><strong>Unwahre Tatsachenbehauptungen:</strong> Tatsächlich falsche Behauptungen (z.B. "Der Chef ist Betrüger")</li>
+                <li><strong>Schmähkritik:</strong> Beleidigende Ausdrücke ohne sachlichen Bezug</li>
+                <li><strong>Wettbewerbsverstöße:</strong> Bewertungen durch Konkurrenten oder Deren Erfüllungsgehilfen</li>
+                <li><strong>Verstöße gegen Google-Richtlinien:</strong> Spam, Fake-Accounts, irreführende Inhalte</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="preise" style="background: var(--light); margin: 0; max-width: 100%; padding: 5rem 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-header">
+                <h2>Transparente Konditionen</h2>
+                <p>Keine versteckten Kosten. Sie zahlen nur bei Erfolg oder für die tatsächliche Arbeitszeit.</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Einzelfall</h3>
+                    <div class="price">199€<span>/Bewertung</span></div>
+                    <p style="color: var(--secondary); margin-bottom: 2rem;">Ideal für gezielte Problemfälle</p>
+                    <ul class="pricing-features">
+                        <li>Prüfung auf Löschfähigkeit</li>
+                        <li>Erstellen der Meldung an Google</li>
+                        <li>1x Nachfassung bei Ablehnung</li>
+                        <li>Erfolgsbeteiligung: 50% bei Löschung</li>
+                    </ul>
+                    <a href="#kontakt" class="cta-button outline" style="width: 100%;">Anfragen</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <h3>Business Schutz</h3>
+                    <div class="price">499€<span>/Monat</span></div>
+                    <p style="color: var(--secondary); margin-bottom: 2rem;">Für Unternehmen mit regelmäßigen Problemen</p>
+                    <ul class="pricing-features">
+                        <li>Bis zu 5 Bewertungen/Monat</li>
+                        <li>Direkte Kontaktaufnahme mit Bewertern</li>
+                        <li>Monitoring neuer Bewertungen</li>
+                        <li>Vorlage für Standardschreiben</li>
+                        <li>Telefonischer Support</li>
+                    </ul>
+                    <a href="#kontakt" class="cta-button" style="width: 100%;">Jetzt schützen</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Notfall-Option</h3>
+                    <div class="price">599€<span>/Bewertung</span></div>
+                    <p style="color: var(--secondary); margin-bottom: 2rem;">Bei existenzbedrohenden Fällen</p>
+                    <ul class="pricing-features">
+                        <li>24h Bearbeitung</li>
+                        <li>Anwaltliches Erstgutachten inkl.</li>
+                        <li>Direkte Eskalation</li>
+                        <li>Medienrechtliche Beratung</li>
+                        <li>Keine Erfolgsbeteiligung</li>
+                    </ul>
+                    <a href="#kontakt" class="cta-button outline" style="width: 100%;">Notfall Kontakt</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="section-header">
+            <h2>Häufige Fragen</h2>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    Kann jede schlechte Bewertung gelöscht werden?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Nein – und das ist auch gut so. Ehrliche, sachliche Kritik ist erlaubt und geschützt. Wir können nur bei rechtswidrigen Inhalten helfen: Beleidigungen, unwahre Tatsachenbehauptungen, Fake-Bewertungen oder Verstöße gegen Plattformregeln. Eine ehrliche 1-Stern-Bewertung mit sachlicher Begründung bleibt bestehen.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Wie lange dauert die Löschung?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Die Bearbeitung durch Google dauert in der Regel 3-10 Werktage. Bei Ablehnung und notwendiger außergerichtlicher oder gerichtlicher Durchsetzung können es 4-12 Wochen werden. Bei unserer Notfall-Option priorisieren wir maximale Geschwindigkeit.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Ist das nicht teuer für "nur eine Bewertung"?
+                </div>
+                <div class="faq-answer">
+                    Eine einzige prominente 1-Stern-Bewertung kann bei potenziellen Kunden abschreckend wirken und umgerechnet Tausende Euro Umsatz kosten. Investitionen in Ihre Reputation zahlen sich langfristig aus. Zudem arbeiten wir mit Erfolgsbeteiligung – bei Misserfolg tragen wir das Risiko mit.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Was brauchen Sie von mir?
+                </div>
+                <div class="faq-answer">
+                    Den Link zu Ihrem Google Business Profil, Screenshots der problematischen Bewertungen und ggf. Nachweise, warum die Bewertung falsch ist (z.B. Kundenlisten, die zeigen, dass der Bewerter nie Kunde war). Wir klären alles Weitere im Erstgespräch.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontakt" style="max-width: 100%; padding: 0;">
+        <div class="contact-section" style="max-width: 1200px; margin: 0 auto;">
+            <h2>Bereit, Ihren Ruf zu schützen?</h2>
+            <p>Schicken Sie uns Ihre problematischen Bewertungen zur kostenlosen Ersteinschätzung. Wir melden uns innerhalb von 24 Stunden bei Ihnen.</p>
+            
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Danke für Ihre Anfrage! Wir melden uns zeitnah bei Ihnen.');">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" required placeholder="Ihr Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Unternehmen</label>
+                        <input type="text" required placeholder="Firmenname">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>E-Mail</label>
+                    <input type="email" required placeholder="geschaeftlich@beispiel.de">
+                </div>
+                <div class="form-group">
+                    <label>Link zum Google Business Profil</label>
+                    <input type="url" placeholder="https://g.page/...">
+                </div>
+                <div class="form-group">
+                    <label>Beschreibung des Falls</label>
+                    <textarea rows="4" placeholder="Beschreiben Sie kurz, um welche Bewertung(en) es geht und warum Sie diese für rechtswidrig halten..."></textarea>
+                </div>
+                <button type="submit" class="cta-button" style="width: 100%; font-size: 1.1rem; padding: 1rem;">Kostenlose Fallprüfung starten</button>
+                <p style="font-size: 0.8rem; color: #64748b; margin-top: 1rem; text-align: center;">
+                    🔒 Ihre Daten werden vertraulich behandelt. Kein Spam, keine Weitergabe.
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Sternretter</h4>
+                <p style="line-height: 1.6;">Professionelle Unterstützung bei rechtswidrigen Online-Bewertungen. Wir helfen Unternehmen, Ihren guten Ruf zu schützen.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Rechtliches</h4>
+                <a href="#">Impressum</a>
+                <a href="#">Datenschutz</a>
+                <a href="#">AGB</a>
+                <a href="#">Widerrufsbelehrung</a>
+            </div>
+            <div class="footer-section">
+                <h4>Kontakt</h4>
+                <p>📧 hallo@sternretter.com<br>
+                📞 0171 / 27 86 436<br>
+                🕐 Mo-Fr: 9:00 - 18:00 Uhr</p>
+            </div>
+            <div class="footer-section">
+                <h4>Hinweis</h4>
+                <p style="font-size: 0.875rem; line-height: 1.6;">Wir bieten keine Rechtsberatung im Sinne der RBerG an. .</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Sternretter. Alle Rechte vorbehalten. | Made with ⭐ in Germany</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                answer.style.display = answer.style.display === 'none' ? 'block' : 'none';
+            });
+        });
+        
+        // Initialize FAQ as closed on mobile, open on desktop
+        if(window.innerWidth < 768) {
+            document.querySelectorAll('.faq-answer').forEach(el => el.style.display = 'none');
+        }
+    </script>
+</body>
+</html>
